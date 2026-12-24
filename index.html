@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StepUp Cover prototype</title>
+<meta name="claude:search" content="A clickable demo of a starter term life insurance app for young earners. You check your need, pick a small cover, pass a short quiz, set a mock UPI AutoPay and request cover step-ups at life events. All prices are made up.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4f0ff;--card:rgba(255,255,255,.82);--ink:#1c1240;--mute:#514777;--line:#d9cff5;--blue:#5b2bd6;--on:#fff;--g1:#5b2bd6;--g2:#b0208c;--sun:#ffb627;--warn:#a3330f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d0826;--card:rgba(32,22,70,.82);--ink:#f3efff;--mute:#bdb3e3;--line:#43347d;--blue:#bda8ff;--on:#fff;--g1:#8fe9ff;--g2:#ff9be4;--warn:#ff9d7a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d0826;--card:rgba(32,22,70,.82);--ink:#f3efff;--mute:#bdb3e3;--line:#43347d;--blue:#bda8ff;--on:#fff;--g1:#8fe9ff;--g2:#ff9be4;--warn:#ff9d7a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:1rem}
+h1,h2,.big{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.15;margin:.3em 0}
+h1{font-size:2rem}h2{font-size:1.5rem}.big{font-size:2rem;font-weight:800}
+p{margin:.5em 0}small,.m{color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin:.7rem 0}
+label{display:block;margin:.8rem 0 .2rem;font-weight:600}
+label.c{display:flex;gap:.6rem;font-weight:400}
+input:not([type=checkbox]):not([type=radio]),select{width:100%;box-sizing:border-box;padding:.65rem;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+button{font:inherit;font-weight:700;padding:.7rem 1.1rem;border-radius:8px;border:2px solid var(--blue);background:var(--blue);color:var(--on);cursor:pointer}
+button.s{background:transparent;color:var(--blue)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.nav{display:flex;justify-content:space-between;margin-top:1.2rem;gap:.5rem}
+.bar{display:flex;gap:4px}.bar i{flex:1;height:6px;background:var(--line);border-radius:3px}.bar i.on{background:var(--sun)}
+.stairs{display:flex;align-items:flex-end;gap:6px;height:150px;margin:1rem 0}
+.stairs button{flex:1;padding:.3rem;border:0;border-radius:8px 8px 0 0;background:var(--line);color:var(--ink);font-size:.85rem}
+.stairs button.on{background:var(--sun);color:#14213d}
+.err{color:var(--warn);font-weight:600}
+body::before,body::after{content:"";position:fixed;z-index:-1;width:70vmax;height:70vmax;border-radius:50%;pointer-events:none;opacity:.4;background:radial-gradient(circle,#8b5cf6,transparent 65%);top:-25vmax;left:-25vmax;animation:drift 14s ease-in-out infinite alternate}
+body::after{background:radial-gradient(circle,#14c8d4,transparent 65%);top:auto;left:auto;bottom:-25vmax;right:-25vmax;animation-duration:18s;animation-direction:alternate-reverse}
+@keyframes drift{to{transform:translate(18vmax,12vmax) scale(1.25)}}
+@keyframes flow{to{background-position:200% 0}}
+h1,h2,.big{background:linear-gradient(90deg,var(--g1),var(--g2),var(--g1)) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+.big{display:inline-block}
+.card{border-radius:18px;box-shadow:0 8px 28px rgba(91,43,214,.16)}
+button:not(.s):not(.stairs button){border:0;border-radius:99px;background:linear-gradient(90deg,#5b2bd6,#b0208c,#5b2bd6) 0 0/200% 100%;animation:flow 4s linear infinite;transition:transform .15s}
+button.s{border-radius:99px}
+button:not(:disabled):hover{transform:translateY(-2px)}
+.bar i.on{background:linear-gradient(90deg,#ffb627,#ff5fa2,#ffb627) 0 0/200% 100%;animation:flow 2s linear infinite}
+.stairs{display:grid;grid-template-columns:1fr 1fr;gap:10px;height:auto}
+.stairs button{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:2px;padding:.9rem .4rem;border:2px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);font-weight:500;animation:rise .6s var(--d) ease-out backwards}
+.stairs strong{font-size:1.45rem}
+.stairs .ic{font-size:1.8rem;animation:bob 2.4s var(--d) ease-in-out infinite alternate}
+.stairs button.on{border-color:transparent;background:linear-gradient(120deg,#ffd45c,#ff7eb3,#9fe8ff,#ffd45c) 0 0/300% 100%;color:#1c1240;font-weight:700;box-shadow:0 0 24px rgba(255,126,179,.6);animation:rise .6s var(--d) ease-out backwards,flow 4s linear infinite}
+.stairs button.on::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.7) 50%,transparent 65%);transform:translateX(-100%);animation:shine 2.2s ease-in-out infinite;pointer-events:none}
+@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.9)}}
+@keyframes bob{to{transform:translateY(-6px) rotate(6deg)}}
+@keyframes shine{60%,100%{transform:translateX(100%)}}
+.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.sky span{position:absolute;left:var(--x);top:100%;font-size:2.2rem;opacity:.35;animation:float var(--t) var(--w) linear infinite}
+@keyframes float{50%{margin-left:30px}to{transform:translateY(-115vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><div class="sky" aria-hidden="true"><span style="--x:4%;--t:17s;--w:0s">☂️</span><span style="--x:18%;--t:23s;--w:-9s">🛡️</span><span style="--x:33%;--t:19s;--w:-4s">✨</span><span style="--x:49%;--t:26s;--w:-17s">🏠</span><span style="--x:64%;--t:18s;--w:-12s">☂️</span><span style="--x:78%;--t:24s;--w:-2s">💜</span><span style="--x:90%;--t:21s;--w:-15s">🛡️</span></div><main id="app" aria-live="polite"></main>
+<script>
+const COVER=[10,25,50,75];
+const S={step:0,name:'',age:23,income:25000,loan:300000,support:8000,smoker:false,health:false,i:0,q:{},nom:'',rel:'Mother',ok:[false,false,false],share:false,upi:'',day:'1',cur:0,log:[],view:'',msg:''};
+const app=document.getElementById('app');
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const prem=l=>Math.round((40+l*6*(1+Math.max(0,S.age-23)*.04))*(S.smoker?1.6:1));
+const need=()=>S.loan+S.support*120;
+const eligible=()=>S.age>=18&&S.age<=45&&S.income>0;
+const QUIZ=[
+['You die in an accident after the policy starts and premiums are paid. Does your nominee get the cover amount?',['Yes, subject to policy terms','No, only illness is covered'],0],
+['Death by suicide in the first year of the policy:',['Full cover is paid','Full cover is not paid'],1],
+['You hide a known illness on the form. What can happen?',['Nothing changes','The claim can be rejected'],1],
+['You miss a premium and the grace period also ends.',['Cover can stop (lapse)','Cover continues free'],0]];
+const score=()=>QUIZ.filter((q,i)=>S.q[i]===q[2]).length;
+const field=(k,l,type='number',extra='')=>`<label for="${k}">${l}</label><input id="${k}" data-k="${k}" type="${type}" value="${esc(S[k])}" ${extra}>`;
+const check=(k,l,on)=>`<label class="c"><input type="checkbox" data-k="${k}" ${on?'checked':''}><span>${l}</span></label>`;
+const stairs=sel=>`<div class="stairs">${COVER.map((c,i)=>`<button data-a="pick" data-v="${i}" class="${i==sel?'on':''}" style="--d:${i*.12}s" aria-pressed="${i==sel}"><span class="ic" aria-hidden="true">${['💼','💍','🏠','👶'][i]}</span><span>${['First job','Marriage','Home loan','First child'][i]}</span><strong>₹${c} lakh</strong><span>${inr(prem(c))} a month</span></button>`).join('')}</div>`;
+
+const steps=[
+()=>[`<h1>Life cover that starts with your first salary</h1><p>Start small, pay monthly by UPI, and ask to step up as life changes. Tap a card to choose your starting cover.</p>${stairs(0)}
+<div class="card"><b>Term life cover in one minute</b><p>If you die during the policy term, your nominee gets the cover amount. If you outlive the term, nothing is paid back.</p></div>
+<div class="card"><b>Know before you buy</b><p>Sample terms: 30 days to cancel after receiving the policy (free look), 15 days’ grace on monthly premiums, limited payout for suicide in year one, and claims can be rejected for hidden health facts.</p></div>`,true,'Check my need'],
+()=>[`<h2>What would your family need?</h2>${field('name','Your first name','text')}${field('age','Age')}${field('income','Monthly take-home pay (₹)')}${field('loan','Loans outstanding (₹)')}${field('support','Money you send home each month (₹)')}${check('smoker','I use tobacco',S.smoker)}${check('health','I have a diagnosed long-term health condition',S.health)}`,true,'See my options'],
+()=>{if(!eligible())return[`<h2>We can’t offer this plan yet</h2><p>This demo covers ages 18 to 45 with an income. Go back to check your details.</p>`,false];
+const p=prem(COVER[S.i]),high=p>S.income*.03;
+return[`<h2>Choose your starting cover</h2><p>A rough need for your loans plus 10 years of support is <b>${inr(need())}</b>. A starter cover may meet only part of it.</p>${stairs(S.i)}
+<div class="card"><span class="big">${inr(p)}</span> a month<br>for ₹${COVER[S.i]} lakh. <small>Made-up demo price, not a quote.</small>${COVER[S.i]*1e5<need()?`<p class="err">Gap left: ${inr(need()-COVER[S.i]*1e5)}</p>`:''}${high?'<p class="err">This is over 3% of your pay. Consider a lower step.</p>':''}${S.health?'<p>Your health condition means an underwriter must review you. The price or decision may change.</p>':''}</div>`,true,'Take the quiz']},
+()=>[`<h2>Quick check before you pay</h2><p>Get all four right to continue. Retry as often as you like.</p>${QUIZ.map((q,i)=>`<fieldset class="card"><legend>${q[0]}</legend>${q[1].map((o,j)=>`<label class="c"><input type="radio" name="q${i}" data-q="${i}" value="${j}" ${S.q[i]===j?'checked':''}><span>${o}</span></label>`).join('')}${S.q[i]!=null?`<small class="${S.q[i]===q[2]?'':'err'}">${S.q[i]===q[2]?'Correct':'Not quite. Try the other answer.'}</small>`:''}</fieldset>`).join('')}`,score()==4,'Add nominee'],
+()=>[`<h2>Who receives the money?</h2>${field('nom','Nominee’s name','text')}<label for="rel">Relationship</label><select id="rel" data-k="rel">${['Mother','Father','Spouse','Sibling','Other'].map(r=>`<option ${r==S.rel?'selected':''}>${r}</option>`).join('')}</select>
+${check('ok0','My health and tobacco answers are true and complete.',S.ok[0])}${check('ok1','I have read the exclusions and grace rules.',S.ok[1])}${check('ok2','I agree to my data being used to assess this application.',S.ok[2])}${check('share','Share the claim guide with my nominee (optional).',S.share)}`,S.nom.trim()&&S.ok.every(Boolean),'Set up payment'],
+()=>[`<h2>Set up UPI AutoPay</h2><div class="card">₹${COVER[S.i]} lakh cover for <b>${inr(prem(COVER[S.i]))}</b> a month</div><p class="err">Demo only. Don’t enter a real UPI ID or PIN.</p>${field('upi','Sample UPI ID, like riya@demo','text')}<label for="day">Debit date (pick one just after salary day)</label><select id="day" data-k="day">${[1,5,10].map(d=>`<option ${d==S.day?'selected':''}>${d}</option>`).join('')}</select>`,/^[\w.-]+@\w+$/.test(S.upi),'Approve mock AutoPay']
+];
+
+function home(){
+const c=COVER[S.cur],next=COVER[S.cur+1];
+let h=`<h2>Hi ${esc(S.name||'there')}, this is your cover</h2><div class="card"><span class="big">₹${c} lakh</span><p>${inr(prem(c))} a month, debited on day ${S.day}. Nominee: ${esc(S.nom)} (${S.rel}).</p><small>Demo policy. No real insurance or payment exists.</small></div>`;
+h+=`<h2>Did life change?</h2>`;
+if(S.pend)h+=`<div class="card"><b>Step-up to ₹${next} lakh is under review.</b><p>Your cover stays at ₹${c} lakh until approved. New price would be about ${inr(prem(next))}.</p><button data-a="approve">Simulate approval</button> <button class="s" data-a="cancel">Cancel request</button></div>`;
+else if(next)h+=`<p>Request the next step, ₹${next} lakh. It needs a fresh health check.</p>${['Marriage','Home loan','First child'].map(e=>`<button class="s" data-a="event" data-v="${e}">${e}</button> `).join('')}`;
+else h+='<p>You are on the highest step.</p>';
+h+=`<h2>Help</h2><button class="s" data-a="view" data-v="miss">I can’t pay this month</button> <button class="s" data-a="view" data-v="claim">How to claim</button>`;
+if(S.view=='miss')h+=`<div class="card">In this sample plan you have 15 days after the due date to pay. Cover continues in that time. After that it can lapse, and revival may need a health check. Contact the insurer before the date passes.</div>`;
+if(S.view=='claim')h+=`<div class="card"><b>For ${esc(S.nom)}</b><ol><li>Tell the insurer, with the policy number.</li><li>Send the claim form, death certificate, nominee ID and bank proof.</li><li>Send any extra records requested, such as hospital or police papers.</li><li>Track the decision. A rejection can be appealed.</li></ol></div>`;
+if(S.log.length)h+=`<div class="card">${S.log.map(esc).join('<br>')}</div>`;
+return h+'<p><button class="s" data-a="reset">Restart demo</button></p>';
+}
+function render(){
+if(S.step==6){app.innerHTML=home();return}
+const [html,ok,label]=steps[S.step]();
+app.innerHTML=`<div class="bar" role="img" aria-label="Step ${S.step+1} of 6">${steps.map((_,i)=>`<i class="${i<=S.step?'on':''}"></i>`).join('')}</div>${html}<div class="nav">${S.step?'<button class="s" data-a="back">Back</button>':'<span></span>'}${label?`<button data-a="next" ${ok?'':'disabled'}>${label}</button>`:''}</div>`;
+}
+app.addEventListener('change',e=>{const t=e.target,k=t.dataset.k;
+if(t.dataset.q)S.q[t.dataset.q]=+t.value;
+else if(/^ok\d$/.test(k))S.ok[k[2]]=t.checked;
+else if(k)S[k]=t.type=='checkbox'?t.checked:t.type=='number'?Math.max(0,+t.value||0):t.value;
+if(S.step==3||t.type=='checkbox')render();
+});
+app.addEventListener('input',e=>{const k=e.target.dataset.k;if(k=='nom'||k=='upi'){S[k]=e.target.value;const b=app.querySelector('[data-a=next]');b.disabled=!steps[S.step]()[1]}});
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
+if(a=='pick'){S.i=+v}
+if(a=='next'){if(!steps[S.step]()[1])return;S.step++;if(S.step==6)S.cur=S.i;scrollTo(0,0)}
+if(a=='back'){S.step--;scrollTo(0,0)}
+if(a=='event'){S.pend=v}
+if(a=='approve'){S.cur++;S.log.push(S.pend+': stepped up to ₹'+COVER[S.cur]+' lakh');S.pend=''}
+if(a=='cancel')S.pend='';
+if(a=='view')S.view=S.view==v?'':v;
+if(a=='reset'){location.reload();return}
+render()});
+render();
+</script></body></html>
