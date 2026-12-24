@@ -50,6 +50,3 @@ Plan: 30 interviews (weeks 1–2), mock-up tests (weeks 3–4), pricing and lega
 
 ## Before any real use
 Actuarial pricing, IRDAI and legal review, real underwriting, secure data handling and a licensed payment integration.
-
-## Team
-Sabyasachi Mohanty, Omkar Sahu, Krishna Poddar and Basudev Das
